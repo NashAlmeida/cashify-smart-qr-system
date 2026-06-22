@@ -8,7 +8,7 @@ Customers can scan a QR code attached to a smartphone and instantly access detai
 
 This project was inspired by mystery audits conducted at Cashify stores in Mumbai (Parel, Andheri, and Borivali) during the Cashify Internship Program.
 
----
+
 
 ## Problem Statement
 
@@ -32,7 +32,7 @@ This can lead to:
 - Information inconsistency
 - Reduced customer confidence
 
----
+
 
 ## Solution
 
@@ -55,7 +55,7 @@ When a customer scans the QR code or enters the device code, a product informati
 - Battery health
 - Device condition
 
----
+
 
 ## Features
 
@@ -80,7 +80,7 @@ When a customer scans the QR code or enters the device code, a product informati
 - Google Sheets inventory integration
 - Admin dashboard
 
----
+
 
 ## Technology Stack
 
@@ -106,7 +106,7 @@ When a customer scans the QR code or enters the device code, a product informati
 
 - JSON (Prototype Version)
 
----
+
 
 ## Project Structure
 
@@ -125,7 +125,6 @@ cashify-qr/
 └── venv/
 ```
 
----
 
 ## Running Locally
 
@@ -147,7 +146,7 @@ Or using Gunicorn:
 gunicorn -w 2 -b 0.0.0.0:5000 app:app
 ```
 
----
+
 
 ## Example Device Codes
 
@@ -156,7 +155,7 @@ gunicorn -w 2 -b 0.0.0.0:5000 app:app
 | CF001 | Samsung Galaxy A35 5G |
 | CF002 | Apple iPhone 13 |
 
----
+
 
 ## Business Benefits
 
@@ -166,7 +165,7 @@ gunicorn -w 2 -b 0.0.0.0:5000 app:app
 - Better customer experience
 - Increased trust in refurbished devices
 
----
+
 
 ## Future Scope
 
@@ -176,11 +175,10 @@ gunicorn -w 2 -b 0.0.0.0:5000 app:app
 - QR analytics dashboard
 - Integration with Cashify inventory systems
 
----
 
 ## Internship Innovation Project
 
-Developed as part of the Cashify Internship Program.
+Developed as part of the Cashify Launchpad Internship Program.
 
 Project Title:
 
