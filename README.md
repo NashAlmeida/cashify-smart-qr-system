@@ -98,7 +98,7 @@ When a customer scans the QR code or enters the device code, a product informati
 
 ### Hosting
 
-- Oracle Cloud VM
+- Azure Cloud VM
 - Nginx
 - Custom Domain
 
@@ -180,13 +180,12 @@ gunicorn -w 2 -b 0.0.0.0:5000 app:app
 
 Developed as part of the Cashify Launchpad Internship Program.
 
-Project Title:
+Project Title: **Cashify Smart QR Product Information System**
 
-**Cashify Smart QR Product Information System**
 
-Author:
+Author: **Nash Norbert Almeida**
 
-**Nash Norbert Almeida**
+
 
 Computer Engineering Student
 
