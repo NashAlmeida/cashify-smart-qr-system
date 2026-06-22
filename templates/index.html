@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cashify Smart QR System</title>
+
+<style>
+
+:root{
+    --cashify:#10B5AE;
+    --background:#f4f7f8;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:var(--background);
+    padding:30px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.logo img{
+    width:180px;
+}
+
+.title{
+    text-align:center;
+    color:var(--cashify);
+    font-size:48px;
+    font-weight:700;
+    margin-bottom:30px;
+}
+
+.search-box{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:30px;
+}
+
+.search-box input{
+    width:300px;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.search-box button{
+    padding:14px 22px;
+    background:var(--cashify);
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:15px;
+}
+
+.search-box button:hover{
+    opacity:0.9;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0px 5px 25px rgba(0,0,0,0.08);
+    border-top:6px solid var(--cashify);
+}
+
+.phone-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.phone-name{
+    color:var(--cashify);
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.price{
+    font-size:30px;
+    font-weight:bold;
+    color:#222;
+}
+
+.badges{
+    margin-top:15px;
+    margin-bottom:20px;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:30px;
+    margin-right:10px;
+    color:white;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.superb{
+    background:#2ecc71;
+}
+
+.good{
+    background:#f39c12;
+}
+
+.fair{
+    background:#e74c3c;
+}
+
+.section-title{
+    color:var(--cashify);
+    margin-top:25px;
+    margin-bottom:15px;
+    font-size:22px;
+}
+
+.spec-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.spec-item{
+    background:#f8f9fa;
+    padding:15px;
+    border-radius:10px;
+}
+
+.spec-label{
+    font-weight:bold;
+    color:#555;
+}
+
+.spec-value{
+    margin-top:5px;
+}
+
+.checks{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:10px;
+}
+
+.check{
+    background:#eafaf9;
+    padding:12px;
+    border-radius:8px;
+}
+
+.recommended{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.recommended span{
+    background:#10B5AE20;
+    color:#10B5AE;
+    padding:10px 15px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.footer{
+    margin-top:25px;
+    text-align:center;
+    color:#777;
+}
+
+.not-found{
+    text-align:center;
+    color:red;
+    margin-top:20px;
+}
+
+@media(max-width:768px){
+
+.title{
+    font-size:32px;
+}
+
+.phone-name{
+    font-size:26px;
+}
+
+.price{
+    font-size:24px;
+}
+
+.search-box{
+    flex-direction:column;
+}
+
+.search-box input,
+.search-box button{
+    width:100%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+<img src="/static/images/cashify-logo.png" alt="Cashify">
+</div>
+
+<h1 class="title">Cashify Smart QR System</h1>
+
+<form method="GET">
+
+<div class="search-box">
+
+<input
+type="text"
+name="code"
+placeholder="Enter Device Code (CF001)"
+value="{{ code if code else '' }}">
+
+<button type="submit">
+Search
+</button>
+
+</div>
+
+</form>
+
+{% if phone %}
+
+<div class="card">
+
+<div class="phone-header">
+
+<div>
+<h2 class="phone-name">{{ phone.name }}</h2>
+</div>
+
+<div class="price">
+{{ phone.price }}
+</div>
+
+</div>
+
+<div class="badges">
+
+{% if phone.condition == "Superb" %}
+<span class="badge superb">Superb</span>
+{% elif phone.condition == "Good" %}
+<span class="badge good">Good</span>
+{% else %}
+<span class="badge fair">Fair</span>
+{% endif %}
+
+<span class="badge superb">
+Battery Health {{ phone.battery_health }}
+</span>
+
+</div>
+
+<h3 class="section-title">Device Information</h3>
+
+<div class="spec-grid">
+
+<div class="spec-item">
+<div class="spec-label">Processor</div>
+<div class="spec-value">{{ phone.processor }}</div>
+</div>
+
+<div class="spec-item">
+<div class="spec-label">RAM</div>
+<div class="spec-value">{{ phone.ram }}</div>
+</div>
+
+<div class="spec-item">
+<div class="spec-label">Storage</div>
+<div class="spec-value">{{ phone.storage }}</div>
+</div>
+
+<div class="spec-item">
+<div class="spec-label">Battery</div>
+<div class="spec-value">{{ phone.battery }}</div>
+</div>
+
+<div class="spec-item">
+<div class="spec-label">5G Support</div>
+<div class="spec-value">{{ phone.fiveg }}</div>
+</div>
+
+<div class="spec-item">
+<div class="spec-label">eSIM Support</div>
+<div class="spec-value">{{ phone.esim }}</div>
+</div>
+
+<div class="spec-item">
+<div class="spec-label">Warranty</div>
+<div class="spec-value">{{ phone.warranty }}</div>
+</div>
+
+</div>
+
+<h3 class="section-title">Cashify Certified Checks</h3>
+
+<div class="checks">
+
+<div class="check">✅ Display Tested</div>
+<div class="check">✅ Battery Tested</div>
+<div class="check">✅ Camera Tested</div>
+<div class="check">✅ Charging Port Tested</div>
+<div class="check">✅ Speaker Tested</div>
+<div class="check">✅ Microphone Tested</div>
+
+</div>
+
+<h3 class="section-title">Recommended For</h3>
+
+<div class="recommended">
+
+<span>🎓 Students</span>
+<span>💼 Professionals</span>
+<span>📸 Photography</span>
+<span>🎮 Casual Gaming</span>
+
+</div>
+
+<div class="footer">
+Powered by Cashify Smart QR Product Information System
+</div>
+
+</div>
+
+{% elif code %}
+
+<div class="not-found">
+<h3>No device found for code "{{ code }}"</h3>
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

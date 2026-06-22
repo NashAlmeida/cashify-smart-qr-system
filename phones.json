@@ -1,0 +1,29 @@
+{
+  "CF001": {
+    "name": "Samsung Galaxy A35 5G",
+    "price": "₹19,999",
+    "condition": "Superb",
+    "battery_health": "91%",
+    "warranty": "6 Months",
+    "processor": "Exynos 1380",
+    "ram": "8GB",
+    "storage": "128GB",
+    "battery": "5000mAh",
+    "esim": "Yes",
+    "fiveg": "Yes"
+  },
+
+  "CF002": {
+    "name": "iPhone 13",
+    "price": "₹34,999",
+    "condition": "Good",
+    "battery_health": "88%",
+    "warranty": "3 Months",
+    "processor": "Apple A15 Bionic",
+    "ram": "4GB",
+    "storage": "128GB",
+    "battery": "3240mAh",
+    "esim": "Yes",
+    "fiveg": "Yes"
+  }
+}
